@@ -19,6 +19,13 @@ import TenseMapPage from './pages/TenseMapPage';
 import VerifyEmailPage from './pages/VerifyEmailPage';
 import NotFoundPage from './pages/NotFoundPage';
 
+// Tense Map Pages
+import CourseDetailPage from './pages/CourseDetailPage';
+import ModalsPage from './pages/ModalsPage';
+import FutureTensesPage from './pages/FutureTensesPage';
+import ConditionalTensesPage from './pages/ConditionalTensesPage';
+import ModEdMapPage from './pages/ModEdMapPage';
+
 // Context
 import { AuthProvider } from './contexts/AuthContext';
 
@@ -38,6 +45,15 @@ function App() {
             <Route path="/notepad" element={<NotepadPage />} />
             <Route path="/games" element={<GamePage />} />
             <Route path="/tense-map" element={<TenseMapPage />} />
+            <Route path="/tensemap" element={<TenseMapPage />} />
+            <Route path="/map/cond" element={<ConditionalTensesPage />} />
+            <Route path="/map/future" element={<FutureTensesPage />} />
+            <Route path="/map/mod" element={<ModalsPage />} />
+            <Route path="/map/mod-past" element={<ModEdMapPage />} />
+            <Route path="/course/:courseId" element={<CourseDetailPage />} />
+            <Route path="/modals" element={<ModalsPage />} />
+            <Route path="/future-tenses" element={<FutureTensesPage />} />
+            <Route path="/conditionals" element={<ConditionalTensesPage />} />
             <Route path="/verify-email" element={<VerifyEmailPage />} />
             <Route path="/not-found" element={<NotFoundPage />} />
             <Route path="*" element={<Navigate to="/not-found" replace />} />

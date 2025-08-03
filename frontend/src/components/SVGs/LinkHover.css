@@ -1,0 +1,5 @@
+.link-map path:hover {
+  fill: red;
+  fill-opacity: 0.8;
+  cursor: pointer;
+}
