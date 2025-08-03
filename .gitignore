@@ -186,3 +186,5 @@ uploads/
 
 # Local development files
 .local 
+
+*.sql
