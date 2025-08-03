@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { BookOpen, User, LogOut, Menu, X } from 'lucide-react';
+import { User, LogOut, Menu, X } from 'lucide-react';
+import logoImage from '../../img/logo.jpg';
 
 const Header: React.FC = () => {
   const { user, signOut } = useAuth();
@@ -23,8 +24,8 @@ const Header: React.FC = () => {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
-            <BookOpen className="h-8 w-8 text-primary-600" />
-            <span className="text-xl font-bold text-gradient">English Learning Pro</span>
+            <img src={logoImage} alt="Linguistic Logo" className="h-8 w-auto" />
+            <span className="text-xl font-bold text-primary">Linguistic</span>
           </Link>
 
           {/* Desktop Navigation */}

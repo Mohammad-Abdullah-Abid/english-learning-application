@@ -1,11 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Users, Target, Zap, Globe, Award } from 'lucide-react';
+import heroImage from '../img/hero.png';
+import mpgBannerImage from '../img/mpg-banner.png';
+import logoImage from '../img/logo.jpg';
 
 const HomePage: React.FC = () => {
   // Hero section styles
   const heroStyle = {
-    backgroundImage: `url(../img/hero.png)`,
+    backgroundImage: `url(${heroImage})`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat'
@@ -13,7 +16,7 @@ const HomePage: React.FC = () => {
 
   // CTA section styles
   const ctaStyle = {
-    backgroundImage: `url(../img/mpg-banner.png)`,
+    backgroundImage: `url(${mpgBannerImage})`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat'
@@ -23,32 +26,32 @@ const HomePage: React.FC = () => {
     {
       icon: <BookOpen className="h-8 w-8" />,
       title: 'Interactive Lessons',
-      description: 'Learn English tenses through engaging, interactive lessons with real-world examples.'
+      description: 'Master language skills through engaging, interactive lessons with professional real-world examples.'
     },
     {
       icon: <Target className="h-8 w-8" />,
       title: '3D Tense Map',
-      description: 'Visualize all English tenses in an immersive 3D environment for better understanding.'
+      description: 'Visualize all language tenses in an immersive 3D environment for comprehensive understanding.'
     },
     {
       icon: <Users className="h-8 w-8" />,
-      title: 'Multiplayer Games',
-      description: 'Challenge friends and other learners in real-time multiplayer quiz games.'
+      title: 'Collaborative Learning',
+      description: 'Connect with colleagues and language experts in real-time interactive practice sessions.'
     },
     {
       icon: <Zap className="h-8 w-8" />,
       title: 'Smart Notepad',
-      description: 'Save words, notes, and track your progress with our intelligent notepad system.'
+      description: 'Document key phrases, create personal notes, and track your progress with our intelligent system.'
     },
     {
       icon: <Globe className="h-8 w-8" />,
       title: 'Dictionary Integration',
-      description: 'Double-click any word to get instant definitions and save them to your word bank.'
+      description: 'Access comprehensive definitions and contextual examples with our integrated linguistic resources.'
     },
     {
       icon: <Award className="h-8 w-8" />,
-      title: 'Progress Tracking',
-      description: 'Monitor your learning progress with detailed analytics and performance reports.'
+      title: 'Progress Analytics',
+      description: 'Monitor your professional development with detailed analytics and performance metrics.'
     }
   ];
 
@@ -56,27 +59,27 @@ const HomePage: React.FC = () => {
     <div className="min-h-screen">
       {/* Hero Section */}
       <section style={heroStyle} className="relative text-white min-h-[80vh] flex items-center">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/90 to-primary-dark/80"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#4F46E5]/90 to-[#3730A3]/80"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
           <div className="text-center">
             <h1 className="text-4xl md:text-6xl font-bold mb-6 animate-fade-in">
-              Master English Tenses
-              <span className="block text-primary-light">Like Never Before</span>
+              Master Language Skills
+              <span className="block text-[#EEF2FF]">With Professional Precision</span>
             </h1>
             <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto text-white/90 animate-slide-up">
-              Learn English verb tenses through interactive lessons, 3D visualizations, 
-              and multiplayer games. Perfect for students, teachers, and language enthusiasts.
+              Elevate your English proficiency through interactive lessons, 3D visualizations, 
+              and collaborative learning. Designed for professionals, students, and language enthusiasts.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in">
               <Link
                 to="/register"
-                className="btn bg-white text-primary hover:bg-primary-light hover:text-primary-dark px-8 py-3 text-lg font-semibold transition-all duration-300"
+                className="px-8 py-3 bg-white text-[#4F46E5] hover:bg-[#EEF2FF] rounded-md shadow-lg font-semibold transition-all duration-300"
               >
-                Get Started Free
+                Begin Your Journey
               </Link>
               <Link
                 to="/tense-map"
-                className="btn border-2 border-white text-white hover:bg-white/10 px-8 py-3 text-lg font-semibold transition-all duration-300"
+                className="px-8 py-3 border-2 border-white text-white hover:bg-white/10 rounded-md font-semibold transition-all duration-300"
               >
                 Explore 3D Tense Map
               </Link>
@@ -86,15 +89,15 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Features Section */}
-      <section className="py-24 bg-surface">
+      <section className="py-24 bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">
-              Why Choose English Learning Pro?
+            <h2 className="text-3xl md:text-4xl font-bold text-[#111827] mb-4">
+              Why Choose Linguistic?
             </h2>
-            <p className="text-xl text-text-secondary max-w-2xl mx-auto">
-              Our comprehensive platform combines cutting-edge technology with proven 
-              learning methodologies to make English tense learning engaging and effective.
+            <p className="text-xl text-[#6B7280] max-w-2xl mx-auto">
+              Our professional platform combines advanced technology with proven 
+              learning methodologies to make language acquisition engaging and effective.
             </p>
           </div>
 
@@ -102,17 +105,17 @@ const HomePage: React.FC = () => {
             {features.map((feature, index) => (
               <div 
                 key={index} 
-                className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 p-6 text-center"
+                className="bg-white rounded-xl shadow-lg hover:shadow-xl border border-[#E5E7EB] transition-all duration-300 p-8 text-center"
               >
-                <div className="flex justify-center mb-4">
-                  <div className="p-3 bg-primary-light text-primary rounded-lg">
+                <div className="flex justify-center mb-5">
+                  <div className="p-4 bg-[#EEF2FF] text-[#4F46E5] rounded-full">
                     {feature.icon}
                   </div>
                 </div>
-                <h3 className="text-xl font-semibold text-text-primary mb-3">
+                <h3 className="text-xl font-semibold text-[#111827] mb-3">
                   {feature.title}
                 </h3>
-                <p className="text-text-secondary">
+                <p className="text-[#6B7280]">
                   {feature.description}
                 </p>
               </div>
@@ -123,20 +126,20 @@ const HomePage: React.FC = () => {
 
       {/* CTA Section */}
       <section style={ctaStyle} className="relative py-24">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/90 via-primary/80 to-primary-dark/90"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#4F46E5]/90 via-[#4F46E5]/80 to-[#3730A3]/90"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Ready to Start Your English Learning Journey?
+            Ready to Elevate Your Language Proficiency?
           </h2>
-          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            Join thousands of learners who have already improved their English 
+          <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
+            Join thousands of professionals who have already enhanced their communication skills
             with our innovative platform.
           </p>
           <Link
             to="/register"
-            className="btn btn-primary px-8 py-3 text-lg font-semibold"
+            className="px-8 py-4 bg-white text-[#4F46E5] hover:bg-[#EEF2FF] rounded-md shadow-lg text-lg font-semibold transition-all duration-300"
           >
-            Start Learning Today
+            Begin Your Professional Growth
           </Link>
         </div>
       </section>
