@@ -4,7 +4,7 @@ const bcrypt = require('bcryptjs');
 const { body, validationResult } = require('express-validator');
 const { supabase, supabaseClient } = require('../config/supabase');
 const { auth } = require('../middleware/auth');
-const { register, verifyEmail } = require('../controllers/auth');
+const { register, verifyEmail, login } = require('../controllers/auth');
 
 const router = express.Router();
 
@@ -15,6 +15,15 @@ router.post('/register',
         body('email').isEmail().normalizeEmail().withMessage('Valid email is required'),
     ],
     register
+);
+
+// Login route with validation
+router.post('/login',
+    [
+        body('email').isEmail().normalizeEmail().withMessage('Valid email is required'),
+        body('password').notEmpty().withMessage('Password is required')
+    ],
+    login
 );
 
 // Email verification route

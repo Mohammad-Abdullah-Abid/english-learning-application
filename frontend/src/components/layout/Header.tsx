@@ -56,7 +56,7 @@ const Header: React.FC = () => {
               <div className="flex items-center space-x-4">
                 <div className="flex items-center space-x-2">
                   <User className="h-5 w-5 text-gray-500" />
-                  <span className="text-sm text-gray-700">{user.user_metadata?.name || user.email}</span>
+                  <span className="text-sm text-gray-700">{user.name || user.email}</span>
                 </div>
                 <button
                   onClick={handleSignOut}
@@ -134,7 +134,7 @@ const Header: React.FC = () => {
                     <div className="flex items-center space-x-2 mb-4">
                       <User className="h-5 w-5 text-gray-500" />
                       <span className="text-sm text-gray-700">
-                        {user.user_metadata?.name || user.email}
+                        {user.name || user.email}
                       </span>
                     </div>
                     <button

@@ -1,45 +1,76 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
 import Button from '../components/common/Button';
 import Input from '../components/common/Input';
 import { EnvelopeIcon, LockClosedIcon } from '@heroicons/react/24/outline';
 
 const LoginPage: React.FC = () => {
   const navigate = useNavigate();
+  const { signIn } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<{
+    email?: string;
+    password?: string;
+    auth?: string;
+  }>({});
   const [formData, setFormData] = useState({
     email: '',
     password: '',
   });
 
+  const validateForm = (): boolean => {
+    const newErrors: {
+      email?: string;
+      password?: string;
+    } = {};
+    
+    if (!formData.email) {
+      newErrors.email = 'Email is required';
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      newErrors.email = 'Please enter a valid email';
+    }
+
+    if (!formData.password) {
+      newErrors.password = 'Password is required';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (!validateForm()) {
+      return;
+    }
+
     setIsLoading(true);
     setErrors({});
 
     try {
-      const response = await fetch('http://localhost:3000/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
+      const { error } = await signIn(formData.email, formData.password);
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Login failed');
+      if (error) {
+        if (error.includes('verify')) {
+          setErrors({
+            auth: 'Please verify your email before logging in. Check your inbox for the verification link.'
+          });
+        } else {
+          setErrors({
+            auth: error
+          });
+        }
+        setIsLoading(false);
+        return;
       }
-
-      // Handle successful login
-      // Store tokens in secure storage
-      localStorage.setItem('accessToken', data.accessToken);
+      
+      // Navigate to dashboard on successful login
       navigate('/dashboard');
     } catch (error: any) {
       setErrors({
-        submit: error.message || 'Invalid email or password',
+        auth: error.message || 'An unexpected error occurred'
       });
     } finally {
       setIsLoading(false);
@@ -79,6 +110,12 @@ const LoginPage: React.FC = () => {
               error={errors.password}
               required
             />
+
+            {errors.auth && (
+              <div className="text-sm text-error bg-error/10 p-3 rounded-lg text-center">
+                {errors.auth}
+              </div>
+            )}
           </div>
 
           <div className="flex items-center justify-between">
@@ -103,19 +140,13 @@ const LoginPage: React.FC = () => {
             </button>
           </div>
 
-          {errors.submit && (
-            <div className="text-sm text-error text-center">
-              {errors.submit}
-            </div>
-          )}
-
           <Button
             type="submit"
             variant="primary"
             className="w-full"
             isLoading={isLoading}
           >
-            Sign in
+            {isLoading ? 'Signing in...' : 'Sign in'}
           </Button>
 
           <p className="text-center text-sm text-text-secondary">
