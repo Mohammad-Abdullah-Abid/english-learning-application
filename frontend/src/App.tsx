@@ -17,6 +17,7 @@ import NotepadPage from './pages/NotepadPage';
 import GamePage from './pages/GamePage';
 import TenseMapPage from './pages/TenseMapPage';
 import VerifyEmailPage from './pages/VerifyEmailPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 // Context
 import { AuthProvider } from './contexts/AuthContext';
@@ -38,6 +39,8 @@ function App() {
             <Route path="/games" element={<GamePage />} />
             <Route path="/tense-map" element={<TenseMapPage />} />
             <Route path="/verify-email" element={<VerifyEmailPage />} />
+            <Route path="/not-found" element={<NotFoundPage />} />
+            <Route path="*" element={<Navigate to="/not-found" replace />} />
           </Routes>
         </main>
         <Footer />
