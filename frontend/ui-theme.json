@@ -1,0 +1,141 @@
+{
+  "themeName": "Linguistic Communication",
+  "brand": {
+    "logoText": "Linguistic Communication",
+    "favicon": "/img/logo.jpg",
+    "logo": "/img/logo.jpg"
+  },
+  "colors": {
+    "primary": "#4F46E5",           
+    "primaryLight": "#EEF2FF",      
+    "primaryDark": "#3730A3",       
+    "secondary": "#F59E0B",        
+    "secondaryLight": "#FFF7ED",    
+    "secondaryDark": "#B45309",     
+
+    "background": "#F9FAFB",        
+    "surface": "#FFFFFF",           
+    "elevated": "#F3F4F6",          
+
+    "textPrimary": "#111827",       
+    "textSecondary": "#6B7280",     
+    "textOnPrimary": "#FFFFFF",     
+
+    "border": "#E5E7EB",            
+    "divider": "#D1D5DB",           
+
+    "success": "#10B981",           
+    "error": "#EF4444",             
+    "warning": "#F59E0B",           
+    "info": "#3B82F6"               
+  },
+  "fonts": {
+    "body": "Inter, sans-serif",
+    "heading": "Poppins, sans-serif",
+    "code": "Fira Code, monospace"
+  },
+  "borderRadius": {
+    "sm": "6px",
+    "md": "12px",
+    "lg": "24px",
+    "xl": "32px"
+  },
+  "shadows": {
+    "xs": "0 1px 2px rgba(0,0,0,0.05)",
+    "sm": "0 1px 3px rgba(0,0,0,0.1)",
+    "md": "0 4px 6px rgba(0,0,0,0.1)",
+    "lg": "0 10px 15px rgba(0,0,0,0.1)",
+    "xl": "0 20px 25px rgba(0,0,0,0.15)"
+  },
+  "spacing": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "16px",
+    "lg": "24px",
+    "xl": "32px",
+    "2xl": "48px"
+  },
+  "components": {
+    "button": {
+      "borderRadius": "lg",
+      "padding": "md",
+      "textTransform": "capitalize",
+      "fontWeight": "600",
+      "hoverEffect": "shadow-md"
+    },
+    "card": {
+      "background": "surface",
+      "borderRadius": "lg",
+      "padding": "lg",
+      "shadow": "md"
+    },
+    "input": {
+      "border": "1px solid #E5E7EB",
+      "padding": "sm",
+      "borderRadius": "md",
+      "focusBorderColor": "#4F46E5"
+    },
+    "tag": {
+      "default": {
+        "bg": "#E0E7FF",
+        "color": "#3730A3"
+      },
+      "success": {
+        "bg": "#D1FAE5",
+        "color": "#065F46"
+      },
+      "danger": {
+        "bg": "#FEE2E2",
+        "color": "#991B1B"
+      }
+    },
+    "navbar": {
+      "background": "primary",
+      "textColor": "textOnPrimary",
+      "height": "64px",
+      "shadow": "sm"
+    },
+    "sidebar": {
+      "background": "#FFFFFF",
+      "textColor": "#374151",
+      "activeColor": "primary",
+      "hoverColor": "primaryLight"
+    }
+  },
+  "layouts": {
+    "page": {
+      "maxWidth": "1280px",
+      "padding": "xl"
+    },
+    "dashboard": {
+      "headerHeight": "64px",
+      "sidebarWidth": "280px"
+    }
+  },
+  "animations": {
+    "fadeIn": "fade-in 0.3s ease-in-out",
+    "slideUp": "slide-up 0.4s ease",
+    "pulse": "pulse 1.5s infinite"
+  },
+  "modes": {
+    "light": {
+      "background": "#F9FAFB",
+      "surface": "#FFFFFF"
+    },
+    "dark": {
+      "background": "#0F172A",
+      "surface": "#1E293B",
+      "textPrimary": "#F8FAFC",
+      "textSecondary": "#94A3B8"
+    }
+  },
+  "icons": {
+    "style": "lucide",
+    "strokeWidth": "1.5px"
+  },
+  "branding": {
+    "slogan": "Visualize. Learn. Master English Grammar.",
+    "seoColor": "#4F46E5",
+    "twitterCardColor": "#4F46E5"
+  }
+}
