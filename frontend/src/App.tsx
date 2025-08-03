@@ -25,6 +25,7 @@ import ModalsPage from './pages/ModalsPage';
 import FutureTensesPage from './pages/FutureTensesPage';
 import ConditionalTensesPage from './pages/ConditionalTensesPage';
 import ModEdMapPage from './pages/ModEdMapPage';
+import CourseManagementPage from './pages/CourseManagementPage';
 
 // Context
 import { AuthProvider } from './contexts/AuthContext';
@@ -40,7 +41,8 @@ function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/courses/:id" element={<CoursePage />} />
+            <Route path="/courses" element={<CoursePage />} />
+            <Route path="/admin/courses" element={<CourseManagementPage />} />
             <Route path="/quiz" element={<QuizPage />} />
             <Route path="/notepad" element={<NotepadPage />} />
             <Route path="/games" element={<GamePage />} />

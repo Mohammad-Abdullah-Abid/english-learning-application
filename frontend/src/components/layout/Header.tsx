@@ -33,6 +33,9 @@ const Header: React.FC = () => {
             <Link to="/" className="text-gray-700 hover:text-primary-600 transition-colors">
               Home
             </Link>
+            <Link to="/courses" className="text-gray-700 hover:text-primary-600 transition-colors">
+              Courses
+            </Link>
             <Link to="/tense-map" className="text-gray-700 hover:text-primary-600 transition-colors">
               3D Tense Map
             </Link>
@@ -47,6 +50,11 @@ const Header: React.FC = () => {
                 <Link to="/games" className="text-gray-700 hover:text-primary-600 transition-colors">
                   Games
                 </Link>
+                {user.role === 'Admin' && (
+                  <Link to="/admin/courses" className="text-gray-700 hover:text-primary-600 transition-colors">
+                    Manage Courses
+                  </Link>
+                )}
               </>
             ) : null}
           </nav>
@@ -102,6 +110,13 @@ const Header: React.FC = () => {
                 Home
               </Link>
               <Link
+                to="/courses"
+                className="text-gray-700 hover:text-primary-600 transition-colors"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Courses
+              </Link>
+              <Link
                 to="/tense-map"
                 className="text-gray-700 hover:text-primary-600 transition-colors"
                 onClick={() => setIsMenuOpen(false)}
@@ -131,6 +146,15 @@ const Header: React.FC = () => {
                   >
                     Games
                   </Link>
+                  {user.role === 'Admin' && (
+                    <Link
+                      to="/admin/courses"
+                      className="text-gray-700 hover:text-primary-600 transition-colors"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Manage Courses
+                    </Link>
+                  )}
                   <div className="pt-4 border-t border-gray-200">
                     <div className="flex items-center space-x-2 mb-4">
                       <User className="h-5 w-5 text-gray-500" />
