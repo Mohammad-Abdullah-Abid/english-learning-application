@@ -33,9 +33,9 @@ const Header: React.FC = () => {
             <Link to="/" className="text-gray-700 hover:text-primary-600 transition-colors">
               Home
             </Link>
-            <Link to="/courses" className="text-gray-700 hover:text-primary-600 transition-colors">
+            {/* <Link to="/courses" className="text-gray-700 hover:text-primary-600 transition-colors">
               Courses
-            </Link>
+            </Link> */}
             <Link to="/tense-map" className="text-gray-700 hover:text-primary-600 transition-colors">
               3D Tense Map
             </Link>
@@ -50,11 +50,11 @@ const Header: React.FC = () => {
                 <Link to="/games" className="text-gray-700 hover:text-primary-600 transition-colors">
                   Games
                 </Link>
-                {user.role === 'Admin' && (
-                  <Link to="/admin/courses" className="text-gray-700 hover:text-primary-600 transition-colors">
-                    Manage Courses
-                  </Link>
-                )}
+                {/* {user.role === 'Admin' && (
+                  // <Link to="/admin/courses" className="text-gray-700 hover:text-primary-600 transition-colors">
+                  //   Manage Courses
+                  // </Link>
+                )} */}
               </>
             ) : null}
           </nav>

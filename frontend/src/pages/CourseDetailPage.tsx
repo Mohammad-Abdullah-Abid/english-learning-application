@@ -267,7 +267,8 @@ const CourseDetailPage: React.FC = () => {
         <div className="bg-white rounded-lg shadow-sm border border-[#E5E7EB] overflow-hidden">
           <div className="border-b border-[#E5E7EB]">
             <nav className="flex">
-              {['overview', 'lessons', 'exercises'].map((tab) => (
+               {['overview', 'exercises'].map((tab) => (
+              // {['overview', 'lessons', 'exercises'].map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab as any)}
