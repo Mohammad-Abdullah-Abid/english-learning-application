@@ -10,8 +10,8 @@ const Footer: React.FC = () => {
           {/* Brand */}
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center space-x-2 mb-4">
-              <BookOpen className="h-8 w-8 text-primary-400" />
-              <span className="text-xl font-bold">English Learning Pro</span>
+              {/* <BookOpen className="h-8 w-8 text-primary-400" /> */}
+              <span className="text-xl font-bold">Linguistic</span>
             </div>
             <p className="text-gray-400 mb-4 max-w-md">
               Master English verb tenses through interactive lessons, quizzes, and multiplayer games. 
@@ -84,7 +84,7 @@ const Footer: React.FC = () => {
 
         <div className="border-t border-gray-800 mt-8 pt-8 text-center">
           <p className="text-gray-400">
-            © {new Date().getFullYear()} English Learning Pro. All rights reserved.
+            © {new Date().getFullYear()} Linguistic. All rights reserved.
           </p>
         </div>
       </div>
